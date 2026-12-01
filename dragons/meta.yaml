@@ -1,6 +1,6 @@
-{% set version = '4.2.3+20261126' %}
+{% set version = '4.2.3+20261201' %}
 # {% set tag = 'v' + version %}
-{% set tag = '97213bf6a7b4f1229cbf3ca9ea52b5343d4a8bd0' %}
+{% set tag = '387847a7fd506f9366454867117d1544a9a0971d' %}
 {% set number = '0' %}
 
 package:
