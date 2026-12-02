@@ -1,0 +1,48 @@
+{% set version = '0.2.0b1' %}
+# {% set tag = 'v' + version %}
+{% set tag = 'b48ef82' %}  # integrated_ifu-next branch
+{% set number = '0' %}
+
+package:
+    name: pygacq
+    version: {{ version }}
+source:
+    git_url: git@github.com:GeminiDRSoftware/pygacq.git
+    git_tag: {{ tag }}
+build:
+    number: {{ number }}
+    noarch: python
+    script: {{ PYTHON }} -m pip install . --no-deps --no-build-isolation --ignore-installed --no-cache-dir -vv
+about:
+    home: https://pygacq-documentation.readthedocs.io
+    license: BSD
+    license_file:
+      - LICENSE
+    summary: Gemini target acquisition tool, converted to Python
+requirements:
+    host:
+    - python >=3.12
+    - pip
+    - setuptools
+    run:
+    - python >=3.12
+    - astropy >=7.2,<7.3
+    - astroquery >=0.4
+    - bottleneck >=1.6
+    - dragons >=4.1,<4.2
+    - ginga 5.0.1
+    - ghostscript >=9
+    - matplotlib >=3.8,<3.10  # newer builds use PyQt6; help constrain solver
+    - numpy >=1.26,<2.0a0
+    - photutils >=2
+    - pyqt >=5.15,<5.16
+    - scipy >=1.17,<1.18
+    - toml >=0.10
+    run_constrained:
+    - pyqt6 <0a0      # Some matplotlib builds can pull in qt6 alongside qt5,
+    - pyside6 <0a0    # which could possibly cause run-time conflicts.
+    - pyside <6.0a0
+
+# To do: convert pygacq to use QtPy & NumPy 2, then consider specifying pyside6
+# back-end in a separate meta-package if we want flexibility to use others.
+
